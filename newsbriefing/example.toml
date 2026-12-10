@@ -1,0 +1,46 @@
+# Copy this file to ~/.config/personal-news-system/config.toml and add your
+# personal topic/feed choices. The application creates that private file with
+# owner-only permissions when initialized.
+
+[settings]
+days = 7
+max_per_source = 8
+max_per_topic = 30
+max_for_ai = 40
+fetch_timeout = 15
+max_workers = 12
+request_interval = 1.0
+backend = "auto" # auto, gemini, ollama, none
+gemini_model = "" # Optional override; otherwise compatible models are discovered.
+ollama_model = "llama3.2"
+ollama_host = "http://localhost:11434"
+audience = "a reader interested in the configured topics"
+summary_prompt = """
+Summarize these recent items for {audience} in 4-8 concise bullets.
+Distinguish reported events from predictions, do not add unsupported claims,
+cite item numbers in brackets, and end with a concrete "Why it matters:" line.
+Topic: {topic}
+
+Items:
+{items}
+"""
+prediction_hints = []
+excluded_title_phrases = []
+
+# Add one [[topics]] block per topic and one [[topics.feeds]] block per RSS/Atom
+# feed. For example:
+#
+# [[topics]]
+# name = "My topic"
+#
+# [[topics.feeds]]
+# name = "Example publication"
+# url = "https://example.com/feed.xml"
+# max_items = 5 # Omit to use max_per_source.
+
+[[topics]]
+name = "Example topic"
+
+[[topics.feeds]]
+name = "Example RSS feed"
+url = "https://example.com/feed.xml"
