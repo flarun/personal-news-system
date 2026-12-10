@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "personal-news-briefing"
+version = "1.0.0"
+description = "A configurable RSS news briefing with optional AI summaries"
+requires-python = ">=3.11"
+dependencies = [
+  "feedparser>=6.0",
+  "keyring>=25.0",
+]
+
+[project.optional-dependencies]
+pdf = ["weasyprint>=60"]
+test = []
+
+[project.scripts]
+news-briefing = "newsbriefing.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["newsbriefing*"]
+
+[tool.setuptools.package-data]
+newsbriefing = ["example.toml"]
